@@ -36,3 +36,38 @@ where not exists (
     where bookings.event_id = events.id
 )
 order by events.id asc;
+
+-- Query 3
+-- Find tech events with available seats starting on or after
+-- February 1, 2027, at 9:00 AM Dhaka time.
+-- Sort by event date, then event ID.
+
+select
+    id as event_id,
+    title,
+    available_seats,
+    price
+from events
+where category = 'tech'
+    and available_seats > 0
+    and date >= '2027-02-01 09:00:00+06'
+order by date asc, id asc;
+
+
+-- Query 4
+-- Find events with more than two confirmed bookings.
+-- Calculate confirmed bookings, tickets sold, and revenue.
+-- Group by event ID and title to keep different events separate.
+
+select
+    event_id,
+    title,
+    count(*) confirmed_bookings,
+    sum(tickets_booked) tickets_sold,
+    sum(total_price) revenue
+from bookings
+inner join events on bookings.event_id = events.id
+where status = 'confirmed'
+group by event_id, title
+having count(*) > 2
+order by revenue desc, event_id asc;

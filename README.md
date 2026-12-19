@@ -16,13 +16,12 @@ The project demonstrates relational database design using primary keys, foreign 
 - Both attendees and organizers can book tickets, but organizers cannot book their own events.
 - A user can book the same event multiple times.
 - Different events can have the same title.
-- User roles and booking statuses use CHECK constraints instead of ENUM types.
+- User roles and booking statuses use "check" constraints.
 - Booking totals are stored based on the ticket price at the time of booking.
 - Available seats must remain between zero and the total seat capacity.
 - Cancelled bookings remain in the booking history but are excluded from ticket sales and revenue.
-- The password field stores password hashes.
 - Every table has created_at and updated_at timestamps with default values of NOW().
-- SQL keywords are written in lowercase, and full table names are used instead of table aliases.
+- SQL keywords are written in lowercase, and full table names are used.
 
 ---
 
