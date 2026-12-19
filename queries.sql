@@ -1,44 +1,38 @@
-create database eventhive;
+-- EventHive Event Booking System
+-- Database: PostgreSQL
+-- Tables used: users, events, bookings
 
--- user table
 
-CREATE TABLE users (
-    id SERIAL PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    email VARCHAR(255) UNIQUE NOT NULL,
-    password TEXT NOT NULL,
-    role VARCHAR(10) NOT NULL DEFAULT 'attendee'
-        CHECK (role IN ('attendee', 'organizer')),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
--- events table
+-- Query 1. Booking History
+-- Return the booking ID, attendee’s name, event ID, event title, ticket quantity, original booking total, and status for every booking. 
+-- Include cancelled bookings and order by booking ID from lowest to highest.
 
-CREATE TABLE events (
-    id SERIAL PRIMARY KEY,
-    title VARCHAR(255) NOT NULL,
-    description TEXT NOT NULL,
-    category VARCHAR(100) NOT NULL,
-    date TIMESTAMPTZ NOT NULL,
-    location VARCHAR(255) NOT NULL,
-    total_seats INT NOT NULL CHECK (total_seats > 0),
-    available_seats INT NOT NULL
-        CHECK (available_seats BETWEEN 0 AND total_seats),
-    price DECIMAL(10, 2) NOT NULL CHECK (price >= 0),
-    organizer_id INT NOT NULL REFERENCES users(id),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
+select
+    bookings.id as booking_id,
+    users.name as attendee_name,
+    events.id as event_id,
+    events.title as event_title,
+    bookings.tickets_booked,
+    bookings.total_price,
+    bookings.status
+from bookings
+inner join users on bookings.attendee_id = users.id
+inner join events on bookings.event_id = events.id
+order by bookings.id asc;
 
---bookings table
-CREATE TABLE bookings (
-    id SERIAL PRIMARY KEY,
-    event_id INT NOT NULL REFERENCES events(id),
-    attendee_id INT NOT NULL REFERENCES users(id),
-    tickets_booked INT NOT NULL CHECK (tickets_booked > 0),
-    total_price DECIMAL(12, 2) NOT NULL CHECK (total_price >= 0),
-    status VARCHAR(10) NOT NULL DEFAULT 'confirmed'
-        CHECK (status IN ('confirmed', 'cancelled')),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
+
+-- Query 2 . Events with no booking history 
+-- Find events that have never received a booking.
+-- An event with only cancelled bookings still has booking history.
+
+select
+    events.id as event_id,
+    events.title,
+    events.category
+from events
+where not exists (
+    select *
+    from bookings
+    where bookings.event_id = events.id
+)
+order by events.id asc;
