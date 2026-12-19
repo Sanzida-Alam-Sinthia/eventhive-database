@@ -101,7 +101,7 @@ All four SQL queries are written in the queries.sql file in order, with each que
 
 ---
 
-### Query 1: INNER JOIN
+### Query 1: Retrive booking history, using "INNER JOIN"
 
 **Requirement:**
 
@@ -115,7 +115,7 @@ Both confirmed and cancelled bookings are included. The results are sorted by bo
 
 ---
 
-### Query 2: NOT EXISTS
+### Query 2: Show Events with no booking history, using "NOT EXISTS"
 
 **Requirement:**
 
@@ -131,7 +131,7 @@ The results are sorted by event ID in ascending order.
 
 ---
 
-### Query 3: WHERE
+### Query 3: Show available tech events that have at least one available seat, using "Where" clause.
 
 **Requirement:**
 
@@ -145,7 +145,7 @@ The results are sorted by event date and then event ID in ascending order.
 
 ---
 
-### Query 4: GROUP BY and HAVING
+### Query 4:  Show ticket sales and revenue, using "GROUP BY" and "HAVING"
 
 **Requirement:**
 
